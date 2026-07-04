@@ -1,0 +1,20 @@
+package br.com.nubank.challange.capitalgains.application.jsonparser.mapping
+
+import br.com.nubank.challange.capitalgains.application.jsonparser.deserializer.MoneyDeserializer
+import br.com.nubank.challange.capitalgains.application.jsonparser.serializer.MoneySerializer
+import br.com.nubank.challange.capitalgains.domain.entities.Tax
+import com.fasterxml.jackson.annotation.JsonProperty
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize
+import com.fasterxml.jackson.databind.annotation.JsonSerialize
+import org.javamoney.moneta.Money
+
+data class TaxMapping(
+    @JsonProperty("tax")
+    @JsonDeserialize(using = MoneyDeserializer::class)
+    @JsonSerialize(using = MoneySerializer::class)
+    val tax: Money
+)
+
+fun Tax.toTaxMapping() = TaxMapping(
+    tax = value
+)
